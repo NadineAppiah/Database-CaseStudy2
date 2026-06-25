@@ -1,0 +1,305 @@
+#Name: Nadine Ama Amoakoa Kakra Appiah
+#ID: 94552028
+#Cohort: A
+
+MariaDB [(none)]> create database Project_Schema;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [(none)]> use Project_Schema;
+Database changed
+MariaDB [Project_Schema]> create table Department(deptNo int primary key, deptName varchar(30), mgrEmpNo int);
+Query OK, 0 rows affected (0.036 sec)
+
+MariaDB [Project_Schema]> create table Employee(empNo int primary key, fName char(20), IName varchar(30), address varchar(50), DOB date, sex char(1), position varchar(30), deptNo int, foreign key (deptNo) references Department(deptNo));
+Query OK, 0 rows affected (0.025 sec)
+
+MariaDB [Project_Schema]> create table Project(projNo int primary key, projName varchar(30), deptNo int, foreign key (deptNo) references Department(deptNo));
+Query OK, 0 rows affected (0.036 sec)
+
+MariaDB [Project_Schema]> create table WorksOn(empNo int, projNo int, dateWorked date, hoursworked decimal(5,2), primary key(empNo, projNo, dateWorked), foreign key (empNo) references Employee(empNo), foreign key (projNo) references Project(projNo));
+Query OK, 0 rows affected (0.039 sec)
+
+MariaDB [Project_Schema]> alter table Employee add constraint chk_sex CHECK (sex IN ('F','M'));
+Query OK, 0 rows affected (0.064 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Project_Schema]> alter table Employee add constraint chk_pos CHECK (position IN ('Manager', 'Team Leader', 'Analyst', 'Software Developer'));
+Query OK, 0 rows affected (0.061 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Project_Schema]>  alter table WorksOn add constraint chk_hoursWorked CHECK (hoursWorked between 0 and 40);
+Query OK, 0 rows affected (0.054 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> insert into Department values (1, 'IT', NULL),
+    -> (2, 'Finance', NULL),
+    -> (3, 'HR', NULL),
+    -> (4, 'Marketing', NULL),
+    -> (5, 'Operations', NULL),
+    -> (6, 'Research', NULL),
+    -> (7, 'Sales', NULL),
+    -> (8, 'Procurement', NULL),
+    -> (9, 'Legal', NULL),
+    -> (10, 'Customer Service', NULL);
+Query OK, 10 rows affected (0.037 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> insert into Employee values (101, 'John', 'Doe', 'Accra', '1990-05-12', 'M', 'Manager', 1),
+    -> (102, 'Mary', 'Smith', 'Kumasi', '1995-08-20', 'F', 'Software Developer', 1),
+    -> (103, 'James', 'Brown', 'Takoradi', '1992-03-10', 'M', 'Analyst', 2),
+    -> (104, 'Linda', 'Taylor', 'Cape Coast', '1988-11-25', 'F', 'Team Leader', 3),
+    -> (105, 'Michael', 'Wilson', 'Tema', '1991-07-18', 'M', 'Software Developer', 4),
+    -> (106, 'Patricia', 'Johnson', 'Sunyani', '1993-04-22', 'F', 'Analyst', 5),
+    -> (107, 'David', 'Anderson', 'Ho', '1989-09-14', 'M', 'Team Leader', 6),
+    -> (108, 'Jennifer', 'Thomas', 'Tamale', '1994-12-30', 'F', 'Software Developer', 7),
+    -> (109, 'Robert', 'Jackson', 'Bolgatanga', '1990-01-09', 'M', 'Analyst', 8),
+    -> (110, 'Susan', 'White', 'Koforidua', '1996-06-15', 'F', 'Software Developer', 10);
+Query OK, 10 rows affected (0.029 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 101 WHERE deptNo = 1;
+Query OK, 1 row affected (0.035 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 103 WHERE deptNo = 2;
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 104 WHERE deptNo = 3;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 105 WHERE deptNo = 4;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 106 WHERE deptNo = 5;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 107 WHERE deptNo = 6;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 108 WHERE deptNo = 7;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 109 WHERE deptNo = 8;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 103 WHERE deptNo = 9;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> UPDATE Department SET mgrEmpNo = 110 WHERE deptNo = 10;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [project_schema]> insert into Project values (1001, 'Payroll System', 1),
+    -> (1002, 'Inventory App', 1),
+    -> (1003, 'Budget Analysis', 2),
+    -> (1004, 'Recruitment Portal', 3),
+    -> (1005, 'Marketing Campaign', 4),
+    -> (1006, 'Supply Chain System', 5),
+    -> (1007, 'AI Research', 6),
+    -> (1008, 'Sales Tracker', 7),
+    -> (1009, 'Vendor Management', 8),
+    -> (1010, 'Customer Support Portal', 10);
+Query OK, 10 rows affected (0.029 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> insert into WorksOn values (101, 1001, '2025-09-01', 8.00),
+    -> (102, 1002, '2025-09-02', 7.50),
+    -> (103, 1003, '2025-09-03', 8.00),
+    -> (104, 1004, '2025-09-04', 6.50),
+    -> (105, 1005, '2025-09-05', 7.00),
+    -> (106, 1006, '2025-09-06', 8.00),
+    -> (107, 1007, '2025-09-07', 5.50),
+    -> (108, 1008, '2025-09-08', 7.25),
+    -> (109, 1009, '2025-09-09', 8.00),
+    -> (110, 1010, '2025-09-10', 6.75);
+Query OK, 10 rows affected (0.032 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> select * from Department;
++--------+------------------+----------+
+| deptNo | deptName         | mgrEmpNo |
++--------+------------------+----------+
+|      1 | IT               |      101 |
+|      2 | Finance          |      103 |
+|      3 | HR               |      104 |
+|      4 | Marketing        |      105 |
+|      5 | Operations       |      106 |
+|      6 | Research         |      107 |
+|      7 | Sales            |      108 |
+|      8 | Procurement      |      109 |
+|      9 | Legal            |      103 |
+|     10 | Customer Service |      110 |
++--------+------------------+----------+
+10 rows in set (0.034 sec)
+
+MariaDB [project_schema]> select * from Employee;
++-------+----------+----------+------------+------------+------+--------------------+--------+
+| empNo | fName    | IName    | address    | DOB        | sex  | position           | deptNo |
++-------+----------+----------+------------+------------+------+--------------------+--------+
+|   101 | John     | Doe      | Accra      | 1990-05-12 | M    | Manager            |      1 |
+|   102 | Mary     | Smith    | Kumasi     | 1995-08-20 | F    | Software Developer |      1 |
+|   103 | James    | Brown    | Takoradi   | 1992-03-10 | M    | Analyst            |      2 |
+|   104 | Linda    | Taylor   | Cape Coast | 1988-11-25 | F    | Team Leader        |      3 |
+|   105 | Michael  | Wilson   | Tema       | 1991-07-18 | M    | Software Developer |      4 |
+|   106 | Patricia | Johnson  | Sunyani    | 1993-04-22 | F    | Analyst            |      5 |
+|   107 | David    | Anderson | Ho         | 1989-09-14 | M    | Team Leader        |      6 |
+|   108 | Jennifer | Thomas   | Tamale     | 1994-12-30 | F    | Software Developer |      7 |
+|   109 | Robert   | Jackson  | Bolgatanga | 1990-01-09 | M    | Analyst            |      8 |
+|   110 | Susan    | White    | Koforidua  | 1996-06-15 | F    | Software Developer |     10 |
++-------+----------+----------+------------+------------+------+--------------------+--------+
+10 rows in set (0.002 sec)
+
+MariaDB [project_schema]> select * from Project;
++--------+-------------------------+--------+
+| projNo | projName                | deptNo |
++--------+-------------------------+--------+
+|   1001 | Payroll System          |      1 |
+|   1002 | Inventory App           |      1 |
+|   1003 | Budget Analysis         |      2 |
+|   1004 | Recruitment Portal      |      3 |
+|   1005 | Marketing Campaign      |      4 |
+|   1006 | Supply Chain System     |      5 |
+|   1007 | AI Research             |      6 |
+|   1008 | Sales Tracker           |      7 |
+|   1009 | Vendor Management       |      8 |
+|   1010 | Customer Support Portal |     10 |
++--------+-------------------------+--------+
+10 rows in set (0.001 sec)
+
+MariaDB [project_schema]> select * from WorksOn;
++-------+--------+------------+-------------+
+| empNo | projNo | dateWorked | hoursworked |
++-------+--------+------------+-------------+
+|   101 |   1001 | 2025-09-01 |        8.00 |
+|   102 |   1002 | 2025-09-02 |        7.50 |
+|   103 |   1003 | 2025-09-03 |        8.00 |
+|   104 |   1004 | 2025-09-04 |        6.50 |
+|   105 |   1005 | 2025-09-05 |        7.00 |
+|   106 |   1006 | 2025-09-06 |        8.00 |
+|   107 |   1007 | 2025-09-07 |        5.50 |
+|   108 |   1008 | 2025-09-08 |        7.25 |
+|   109 |   1009 | 2025-09-09 |        8.00 |
+|   110 |   1010 | 2025-09-10 |        6.75 |
++-------+--------+------------+-------------+
+10 rows in set (0.001 sec)
+
+MariaDB [project_schema]> create view Female_Managers as select p.projNo, p.projName, d.mgrEmpNo from Project p join Department d on p.deptNo = d.deptNo join Employee e on d.mgrEmpNo = e.empNo where e.sex = 'F' and e.position = 'Manager';
+Query OK, 0 rows affected (0.034 sec)
+
+MariaDB [project_schema]> create view Employee_Project as select e.empNo, e.fName, e.IName, p.projName, w.hoursWorked from Employee e join WorksOn w on e.empNo = w.empNo join Project p on w.projNo = p.projNo;
+Query OK, 0 rows affected (0.008 sec)
+
+MariaDB [project_schema]> select * from Female_Managers;
+Empty set (0.040 sec)
+
+MariaDB [project_schema]> select * from Employee_Project;
++-------+----------+----------+-------------------------+-------------+
+| empNo | fName    | IName    | projName                | hoursWorked |
++-------+----------+----------+-------------------------+-------------+
+|   101 | John     | Doe      | Payroll System          |        8.00 |
+|   102 | Mary     | Smith    | Inventory App           |        7.50 |
+|   103 | James    | Brown    | Budget Analysis         |        8.00 |
+|   104 | Linda    | Taylor   | Recruitment Portal      |        6.50 |
+|   105 | Michael  | Wilson   | Marketing Campaign      |        7.00 |
+|   106 | Patricia | Johnson  | Supply Chain System     |        8.00 |
+|   107 | David    | Anderson | AI Research             |        5.50 |
+|   108 | Jennifer | Thomas   | Sales Tracker           |        7.25 |
+|   109 | Robert   | Jackson  | Vendor Management       |        8.00 |
+|   110 | Susan    | White    | Customer Support Portal |        6.75 |
++-------+----------+----------+-------------------------+-------------+
+10 rows in set (0.005 sec)
+
+MariaDB [project_schema]> create view EmpProject(empNo, projNo, totalHours) as select w.empNo, w.projNo, sum(hoursWorked) from Employee e, Project p, WorksOn w where e.empNo = w.empNo and p.projNo = w.projNo group by w.empNo, w.projNo;
+Query OK, 0 rows affected (0.037 sec)
+
+MariaDB [project_schema]> select * from EmpProject;
++-------+--------+------------+
+| empNo | projNo | totalHours |
++-------+--------+------------+
+|   101 |   1001 |       8.00 |
+|   102 |   1002 |       7.50 |
+|   103 |   1003 |       8.00 |
+|   104 |   1004 |       6.50 |
+|   105 |   1005 |       7.00 |
+|   106 |   1006 |       8.00 |
+|   107 |   1007 |       5.50 |
+|   108 |   1008 |       7.25 |
+|   109 |   1009 |       8.00 |
+|   110 |   1010 |       6.75 |
++-------+--------+------------+
+10 rows in set (0.034 sec)
+
+MariaDB [project_schema]> select projNo from EmpProject where projNo = 'SCCS';
+Empty set, 1 warning (0.030 sec)
+
+MariaDB [project_schema]> select count(projNo) from EmpProject where empNo = 'E1';
++---------------+
+| count(projNo) |
++---------------+
+|             0 |
++---------------+
+1 row in set (0.002 sec)
+
+MariaDB [project_schema]> select empNo, totalHours from EmpProject group by empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+|   101 |       8.00 |
+|   102 |       7.50 |
+|   103 |       8.00 |
+|   104 |       6.50 |
+|   105 |       7.00 |
+|   106 |       8.00 |
+|   107 |       5.50 |
+|   108 |       7.25 |
+|   109 |       8.00 |
+|   110 |       6.75 |
++-------+------------+
+10 rows in set (0.003 sec)
+
+MariaDB [project_schema]> create table Part(partNo int, contract varchar(15), partCost decimal(6,2), primary key(partNo, contract));
+Query OK, 0 rows affected (0.036 sec)
+
+MariaDB [project_schema]> insert into Part values (1, 'C101', 1200.00),
+    -> (1, 'C102', 800.00),
+    -> (2, 'C103', 1500.00),
+    -> (3, 'C104', 950.00),
+    -> (4, 'C105', 2000.00);
+Query OK, 5 rows affected (0.030 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [project_schema]> select * from Part;
++--------+----------+----------+
+| partNo | contract | partCost |
++--------+----------+----------+
+|      1 | C101     |  1200.00 |
+|      1 | C102     |   800.00 |
+|      2 | C103     |  1500.00 |
+|      3 | C104     |   950.00 |
+|      4 | C105     |  2000.00 |
++--------+----------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [project_schema]> create view ExpensiveParts(partNo) as select distinct partNo from Part where partCost > 1000;
+Query OK, 0 rows affected (0.035 sec)
+
+MariaDB [project_schema]> select * from ExpensiveParts;
++--------+
+| partNo |
++--------+
+|      1 |
+|      2 |
+|      4 |
++--------+
+3 rows in set (0.034 sec)
+
+A materialized view like ExpensiveParts can be maintained incrementally using triggers for INSERT, DELETE, and UPDATE.
+However, due to the use of DISTINCT and multiple tuples per partNo, deletion and downward updates may require accessing the base table unless additional metadata is maintained.
